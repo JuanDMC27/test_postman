@@ -1,0 +1,209 @@
+{
+	"info": {
+		"_postman_id": "2cfea002-6e66-44c5-abdc-b7157521ffb5",
+		"name": "API_PRODUCTOS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47239887"
+	},
+	"item": [
+		{
+			"name": "Obtener los productos",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código de estado 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Respuesta contiene un array\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.be.an(\"array\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Respuesta objeto de array contiene un campo codigo\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    const primerProducto = jsonData [0]\r",
+							"    pm.expect(primerProducto).to.have.property(\"codigo\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{URL_BASE}}",
+					"host": [
+						"{{URL_BASE}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Agregar Producto",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código de estado 201\", function () {\r",
+							"pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Respuesta contiene un objeto json con atributo precio de tipo number\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.precio).to.be.a(\"number\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"codigo\": 92,\r\n    \"nombre\": \"Ruana\",\r\n    \"precio\": 60000,\r\n    \"categoria\": \"Ropa\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL_BASE}}",
+					"host": [
+						"{{URL_BASE}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Prueba tiempo de respuesta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Body matches string\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"Ruana\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"codigo\": 92,\r\n    \"nombre\": \"Ruana\",\r\n    \"precio\": 60000,\r\n    \"categoria\": \"Ropa\"\r\n}"
+				},
+				"url": {
+					"raw": "{{URL_BASE}}",
+					"host": [
+						"{{URL_BASE}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener producto por id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Respuesta contiene campo '_id'\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    const idProductoConsulta = pm.collectionVariables.get(\"ID_PRODUCTOS\")\r",
+							"    pm.expect(jsonData._value).to.eql(idProductoConsulta);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"codigo\": 92,\r\n    \"nombre\": \"Ruana\",\r\n    \"precio\": 60000,\r\n    \"categoria\": \"Ropa\"\r\n}"
+				},
+				"url": {
+					"raw": "{{URL_BASE}}{{ID_PRODUCTO}}",
+					"host": [
+						"{{URL_BASE}}{{ID_PRODUCTO}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "URL_BASE",
+			"value": ""
+		},
+		{
+			"key": "ID_PRODUCTO",
+			"value": ""
+		}
+	]
+}
